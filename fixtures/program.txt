@@ -1,0 +1,6 @@
+fields source in {hydro,wind,pv}; rate in 0..3; island in {0,1};
+require island=1 implies source=hydro;
+rule stable when rate>=2 and island=0;
+rule islanded when island=1;
+rule flexible when rate<=1 and island=0;
+keep code 1 for legacy firm until slot 5;

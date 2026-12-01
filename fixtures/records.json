@@ -1,0 +1,112 @@
+{
+  "targets": {
+    "fixed": {
+      "order": [
+        "source",
+        "rate",
+        "island"
+      ],
+      "maxNodes": 9,
+      "codes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sideband": true
+    },
+    "table": {
+      "order": null,
+      "maxNodes": 9,
+      "codes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sideband": true
+    }
+  },
+  "legacy": {
+    "book": {
+      "1": [
+        "stable",
+        "islanded"
+      ],
+      "2": [
+        "flexible"
+      ]
+    },
+    "slotUntil": 5,
+    "subscribers": [
+      "L-N",
+      "L-S"
+    ]
+  },
+  "inputs": [
+    {
+      "source": "hydro",
+      "rate": 2
+    },
+    {
+      "source": "wind",
+      "rate": 0,
+      "island": 0
+    },
+    {
+      "source": "hydro",
+      "rate": 3,
+      "island": 1
+    },
+    {
+      "source": "wind",
+      "rate": 1,
+      "island": 1
+    }
+  ],
+  "events": [
+    {
+      "device": "desk",
+      "kind": "compile",
+      "rev": 2,
+      "slot": 3
+    },
+    {
+      "device": "fixed",
+      "kind": "activated",
+      "rev": 2,
+      "slot": 4,
+      "regions": [
+        "N"
+      ]
+    },
+    {
+      "device": "table",
+      "kind": "received",
+      "rev": 2,
+      "slot": 4,
+      "dataId": 0,
+      "code": 1
+    },
+    {
+      "device": "legacy",
+      "kind": "disconnected",
+      "slot": 5,
+      "subscriber": "L-N"
+    },
+    {
+      "device": "legacy",
+      "kind": "issued",
+      "slot": 4,
+      "subscriber": "L-S",
+      "dataId": 2,
+      "code": 1
+    },
+    {
+      "device": "legacy",
+      "kind": "released",
+      "slot": 6,
+      "subscriber": "L-N"
+    }
+  ]
+}
